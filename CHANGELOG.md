@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Replaced the browser favicon with the portfolio’s cobalt-and-lime route mark.
 - Added an Email button alongside LinkedIn and GitHub in the contact card.
 - Added a responsive site footer with section navigation and a back-to-top link.
 - Simplified the contact card to link to LinkedIn and GitHub.
