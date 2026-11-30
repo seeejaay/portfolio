@@ -1,11 +1,11 @@
 // Sections
 import Featured from "@/components/sections/featured"
-import Hero from "@/components/sections/hero"
+import HeroSection from "@/components/sections/hero"
 
-export default function Page() {
+export default function PortfolioPage() {
   return (
     <>
-      <Hero />
+      <HeroSection />
       <Featured />
     </>
   )
