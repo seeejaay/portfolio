@@ -1,42 +1,28 @@
-import { Montserrat } from "next/font/google"
+import type { Metadata } from "next"
 import localFont from "next/font/local"
 import "./globals.css"
 import { cn } from "@/lib/utils"
-import Navigation from "@/components/Navigation"
 import { Analytics } from "@vercel/analytics/next"
+import { PortfolioFooter } from "@/components/PortfolioFooter"
+import { PortfolioNavigation } from "@/components/PortfolioNavigation"
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  variable: "--font-montserrat",
-  display: "swap",
+const displayFont = localFont({
+  src: "../public/fonts/Montserrat-Latin.woff2",
+  variable: "--font-display",
+  weight: "100 900",
 })
 
-const agrandir = localFont({
-  src: [
-    {
-      path: "../public/fonts/Agrandir-Regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/Agrandir-Regular.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/Agrandir-TextBold.woff2",
-      weight: "700",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/Agrandir-GrandHeavy.woff2",
-      weight: "900",
-      style: "normal",
-    },
-  ],
-  variable: "--font-agrandir",
-  display: "swap",
+const bodyFont = localFont({
+  src: "../public/fonts/SourceSans3-Latin.woff2",
+  variable: "--font-body",
+  weight: "200 900",
 })
+
+export const metadata: Metadata = {
+  title: "Carl Malabanan — Runner & Full-Stack Developer",
+  description:
+    "The interactive résumé of Carl Malabanan, a runner and full-stack developer based in the Philippines.",
+}
 
 export default function RootLayout({
   children,
@@ -46,20 +32,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={cn(
-        "antialiased",
-        montserrat.variable,
-        agrandir.variable,
-        "font-sans"
-      )}
+      data-scroll-behavior="smooth"
+      className={cn(displayFont.variable, bodyFont.variable, "antialiased")}
     >
-      {/* Both custom utilities and theme classes combine seamlessly */}
-      <body className="bg-background bg-texture bg-repeat">
-        <Navigation />
-        <main className="flex flex-col items-center justify-center pt-20">
+      <body>
+        <a className="skip-navigation" href="#content">
+          Skip to content
+        </a>
+        <PortfolioNavigation />
+        <main id="content" tabIndex={-1}>
           {children}
         </main>
+        <PortfolioFooter />
         <Analytics />
       </body>
     </html>
