@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react"
 import { socialLinks } from "@/constants/social"
 import PersonInSuite from "@/public/resources/personInSuit.png"
 
-export default function Hero() {
+export default function HeroSection() {
   return (
     <main className="flex min-h-[calc(100vh-5rem)] w-full items-start px-6 py-16 sm:px-14 lg:px-20 xl:px-28">
       <div className="grid w-full grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
@@ -31,15 +31,16 @@ export default function Hero() {
           </div>
 
           <div className="mt-2 flex flex-wrap gap-4">
-            {socialLinks.map((link) => (
+            {socialLinks.map((socialLink) => (
               <Link
-                key={link.index}
-                href={link.href}
+                key={socialLink.index}
+                href={socialLink.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1 font-heading text-lg font-medium text-secondary lowercase hover:underline"
               >
-                {link.name} <ArrowUpRight className="inline-block h-4 w-4" />
+                {socialLink.name}{" "}
+                <ArrowUpRight className="inline-block h-4 w-4" />
               </Link>
             ))}
           </div>

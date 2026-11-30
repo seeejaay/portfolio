@@ -42,22 +42,22 @@ const buttonVariants = cva(
 function Button({
   className,
   variant = "default",
-  size = "default",
+  size: buttonSize = "default",
   asChild = false,
-  ...props
+  ...buttonProps
 }: React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean
   }) {
-  const Comp = asChild ? Slot.Root : "button"
+  const ButtonElement = asChild ? Slot.Root : "button"
 
   return (
-    <Comp
+    <ButtonElement
       data-slot="button"
       data-variant={variant}
-      data-size={size}
-      className={cn(buttonVariants({ variant, size, className }))}
-      {...props}
+      data-size={buttonSize}
+      className={cn(buttonVariants({ variant, size: buttonSize, className }))}
+      {...buttonProps}
     />
   )
 }
